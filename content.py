@@ -1,4 +1,4 @@
-origin='https://benjaminashiagbor.flourishingcress4.chatgpt.site'
+origin='https://www.benjaminashiagbor.com'
 linkedin='https://www.linkedin.com/in/benjamin-ashiagbor-ba-hons-dip-fsm-alibf-c-a-t-95652885/'
 pdf='Benjamin-Ashiagbor-Board-Profile.pdf'
 nav={'':'Home','about':'About','board-profile':'Board profile','experience':'Experience','governance':'Governance','insights':'Insights','speaking':'Speaking','contact':'Contact','privacy':'Privacy'}

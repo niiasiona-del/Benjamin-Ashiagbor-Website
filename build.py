@@ -1,8 +1,7 @@
 from cases import explorer
 from content import *
 from pathlib import Path
-import json
-from html import escape
+from metadata import page_metadata, write_discovery_files
 D=Path('dist')
 def link(url,label,kind=''):
  return f'<a class="{kind}" href="{url}">{label}</a>'
@@ -23,20 +22,17 @@ def page(k,title,desc,body,cta='',pic=False):
  if k=='about':cta=go('experience','Explore my experience','btn')
  if k=='':body=body.replace('A banker’s eye for cash. A trustee’s eye for purpose.','One balance, two responsibilities').replace('<h2>One balance, two responsibilities</h2>', '<h2>One balance, two responsibilities</h2>'+stone)
  
- url=origin+'/'+(k+'/' if k else '')
  home=k==''
- label='Banking executive &amp; charity trustee' if home else nav.get(k,'Page unavailable')
- name=('Benjamin Ashiagbor | UK Banking Executive & Charity Trustee' if home else title+' | Benjamin Ashiagbor')
  menu=''.join(f'<a href="/{p}/" '+('aria-current="page"' if k==p else '')+'>'+nav[p]+'</a>' for p in list(nav)[1:-2])
- schema=json.dumps(dict({'@context':'https://schema.org','@type':'Person'},name='Benjamin Ashiagbor',url=origin+'/',image=origin+'/benjamin.jpg',jobTitle='Deposits Director',worksFor={'@type':'Organization','name':'Reliance Bank Limited'},sameAs=[linkedin]))
  footer=section('Enquiries','The right conversation can create lasting value.','<p>If your board is weighing a difficult decision about growth, funding or customer trust, I’d be glad to hear about it. I welcome confidential conversations about appointments, partnerships and speaking.</p>'+go('contact','Start a conversation','btn')) if k not in ['contact','privacy','404'] else ''
- html=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(name)}</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(name)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{origin}/share.jpg"><meta property="og:image:alt" content="Benjamin Ashiagbor, UK banking executive and charity trustee"><meta property="og:description" content="{escape(desc)}"><link rel="icon" href="/ba.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{schema}</script><script defer src="/motion.js"></script></head>
+ html=f'''<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{page_metadata(k)}
+<link rel="icon" href="/ba.svg"><link rel="stylesheet" href="/style.css"><script defer src="/motion.js"></script></head>
 <body><a href="#main" class="skip">Skip to content</a><header><div class="wrap bar"><a href="/" class="logo" aria-label="Benjamin Ashiagbor home"><span>BA</span></a><nav id="nav">{menu}</nav><a class="contact" href="/contact/">Contact</a><button type="button" aria-controls="nav" aria-expanded="false">Menu</button></div></header>
 <main id="main" class="p-{k}"><div class="hero {'home' if home else ''} {'withpic' if pic else ''}"><div class="wrap intro"><div><h1>{'Benjamin<br>Ashiagbor' if home else title}</h1><p>{desc}</p>{cta}</div>{archive if k in ['about','experience'] else portrait if k in ['','speaking','contact'] else stone}</div></div>{body}{footer}</main>
 <footer><div class="wrap"><h3>Benjamin Ashiagbor</h3><div class="links">{go('','Home')}{go('board-profile','Board profile')}{go('privacy','Privacy')}{link(linkedin,'LinkedIn')}</div>{download}<p>This is my personal website. My views are my own and do not represent Reliance Bank, The Salvation Army or any organisation with which I am associated. No endorsement is implied.</p></div></footer></body></html>'''
  f=D/(k+'/index.html' if k else 'index.html') if k!='404' else D/'404.html'
  f.parent.mkdir(exist_ok=True)
- f.write_text(html)
+ f.write_text(html, encoding='utf-8')
 board=go('board-profile','Explore my board profile','btn')
 discuss=go('contact','Discuss a board role','btn')
 bio='I started in branch banking, where you could hear directly from the person affected by a decision. As my responsibilities have grown, I’ve become more interested in how that voice reaches the boardroom.'
@@ -54,5 +50,4 @@ page('speaking','Speaking and engagements','I’m interested in conversations th
 page('contact','Let’s start a conversation','If you’re building a board, looking for a banking leader or planning a discussion, tell me what you want to change. A brief message on LinkedIn is a good place to begin.',section('Professional enquiries','A useful first message','<p>For an appointment, it helps to know what the board needs from its next member and when you expect them to start. For a partnership, tell me what we could achieve together. For a panel, podcast or media enquiry, share your audience, topic and timing.</p><p>If we’re not connected, you can send a connection request with a short note. I also welcome mentoring conversations about the move from managing a team to leading an organisation.</p><p>Please keep sensitive documents, personal data about others and confidential business details out of your first message. We can agree a suitable way to continue.</p>'+go('privacy','Read the privacy notice')),link(linkedin,'Contact me on LinkedIn','btn'),True)
 page('privacy','Privacy notice','This personal portfolio is operated by Benjamin Ashiagbor in the United Kingdom. It has no enquiry form, mailing list, advertising trackers or added analytics.',section('Visiting','Hosting and links','<p>OpenAI Sites and its infrastructure providers may process technical information such as IP address, browser type and requested pages to deliver and secure this site. I do not control their log retention. See the '+link('https://openai.com/policies/privacy-policy/','OpenAI privacy policy')+'.</p><p>External sites apply their own policies when you follow a link, including the '+link('https://www.linkedin.com/legal/privacy-policy','LinkedIn privacy policy')+'. Fonts and images are hosted with this website.</p>')+section('Correspondence','Your information','<p>If you contact me via LinkedIn I use the profile and message details you share to consider and respond to your enquiry, based on my legitimate interest in managing professional correspondence. I retain correspondence only while needed for that purpose or to meet legal obligations. LinkedIn controls its own copies.</p><p>To request access, correction, restriction, portability or deletion where applicable, or to object to processing, '+link(linkedin,'message me on LinkedIn')+'. You may also raise a concern with the '+link('https://ico.org.uk/make-a-complaint/','Information Commissioner’s Office')+'.</p>'))
 page('404','Page not found','The page you requested could not be found.','',go('','Return home','btn'))
-(D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml')
-(D/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+origin+'/'+(k+'/' if k else '')+'</loc></url>' for k in nav)+'</urlset>')
+write_discovery_files(D)

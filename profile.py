@@ -6,6 +6,8 @@ from reportlab.lib.utils import simpleSplit
 from PIL import Image,ImageFont,ImageDraw
 for f in ['serif','sans']:fm.registerFont(TTFont(f,'dist/'+f+'.ttf'))
 c=Canvas('dist/'+pdf,pagesize=(595,842));c.setTitle('Benjamin Ashiagbor | Board profile');c.setAuthor('Benjamin Ashiagbor')
+c.setSubject('UK board and advisory profile covering banking leadership, financial stewardship, charity trusteeship and school governance.')
+c.setCreator('Benjamin Ashiagbor')
 ink='#59172a';gold='#ebc8ce';white='#faf9f6'
 def line(y,t,s=11,f='sans',colour=ink,x=43):
  c.setFillColor(colour);c.setFont(f,s);c.drawString(x,842-y,t)
