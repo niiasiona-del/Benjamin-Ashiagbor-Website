@@ -1,3 +1,3 @@
+# Crawling is paused until launch approval.
 User-agent: *
-Allow: /
-Sitemap: https://benjaminashiagbor.flourishingcress4.chatgpt.site/sitemap.xml
+Disallow: /
