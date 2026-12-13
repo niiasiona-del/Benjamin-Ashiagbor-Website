@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://benjaminashiagbor.flourishingcress4.chatgpt.site/sitemap.xml
